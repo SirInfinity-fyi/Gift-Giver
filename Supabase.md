@@ -4,13 +4,13 @@
 
 Supabase is a backend-as-a-service platform built around PostgreSQL. It provides a relational database, authentication, and APIs that allow applications to store and retrieve information without building an entire backend from scratch.
 
-For GiftGiver, I plan to use Supabase as the central backend for storing user information, managing accounts, and organizing saved gift ideas. A shared database allows all team members to develop against the same data model.
+For GiftGiver, we plan to use Supabase as the central backend for storing user information, managing accounts, and organizing saved gift ideas. A shared database allows all team members to develop against the same data model.
 
 ## Individual Environment Setup
 
-As part of the Setup and Initial Programming Assignment, I worked on establishing a connection between my local development environment and Supabase. The assignment required GitHub access, a shared central database, an IDE, and a demonstration of saving and retrieving database records through code.
+As part of the Setup and Initial Programming Assignment, we worked on establishing a connection between my local development environment and Supabase. The assignment required GitHub access, a shared central database, an IDE, and a demonstration of saving and retrieving database records through code.
 
-My initial setup used:
+Our initial setup used:
 
 - Git and GitHub for version control and team collaboration.
 - Visual Studio Code as the development environment.
@@ -149,4 +149,4 @@ For example, when a user saves a gift, the application sends a request to Supaba
 
 ## Conclusion
 
-My initial Supabase setup establishes a foundation for GiftGiver's backend development. By connecting Python and VS Code to a central database, I can explore how application data is created, retrieved, updated, and deleted. My next goal is to incorporate these database operations into GiftGiver's mobile interface and support secure, persistent user data throughout the application.
+Our initial Supabase setup establishes a foundation for GiftGiver's backend development. By connecting Python and VS Code to a central database, we can explore how application data is created, retrieved, updated, and deleted. Our next goal is to incorporate these database operations into GiftGiver's mobile interface and support secure, persistent user data throughout the application.
