@@ -154,7 +154,8 @@ Our initial Supabase setup establishes a foundation for GiftGiver's backend deve
 ## Run Program:
 
 command : python3 -m pip install supabase
-If it's already installed, you'll see Requirement already satisfied.
+
+- If it's already installed, you'll see Requirement already satisfied.
 
 run command: python3 supa.py
 
