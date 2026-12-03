@@ -7,6 +7,22 @@ KEY = "sb_publishable_XQDrLlj9NjYq7eLf_lXK4A_wgvISFAC"
 supabase = create_client(URL, KEY)
 table = "Userdata"
 
+def database_error(error):
+    message = str(error)
+
+    if "23505" in message:
+        if "email" in message.lower():
+            print("Error: This email is already being used!")
+
+        elif "username" in message.lower():
+            print("Error: This username is already being used!")
+
+        else:
+            print("Error: This information already exists!")
+
+    else:
+        print("Database error:", error)
+
 # Add a user
 def add_user(firstname, lastname, email, username):
     data = {
@@ -96,4 +112,4 @@ while True:
             print("Invalid choice!")
 
     except Exception as error:
-        print("Database error:", error)
+        database_error(error)
