@@ -150,3 +150,12 @@ For example, when a user saves a gift, the application sends a request to Supaba
 ## Conclusion
 
 Our initial Supabase setup establishes a foundation for GiftGiver's backend development. By connecting Python and VS Code to a central database, we can explore how application data is created, retrieved, updated, and deleted. Our next goal is to incorporate these database operations into GiftGiver's mobile interface and support secure, persistent user data throughout the application.
+
+## Run Program:
+
+command : python3 -m pip install supabase
+If it's already installed, you'll see Requirement already satisfied.
+
+run command: python3 supa.py
+
+
