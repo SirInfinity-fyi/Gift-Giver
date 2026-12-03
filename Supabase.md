@@ -157,6 +157,6 @@ command : python3 -m pip install supabase
 
 - If it's already installed, you'll see Requirement already satisfied.
 
-run command: python3 supa.py
+run command: python3 supa491.py
 
 
