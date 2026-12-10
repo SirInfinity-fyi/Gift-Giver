@@ -39,7 +39,6 @@ Select the corresponding Python interpreter in VS Code. Configure the Supabase p
 ```bash
 export SUPABASE_URL="https://YOUR_PROJECT.supabase.co"
 export SUPABASE_KEY="YOUR_PUBLISHABLE_KEY"
-python3 supa.py
 ```
 
 The environment-variable names above are recommended conventions; the script must be configured to read them.
@@ -157,6 +156,6 @@ command : python3 -m pip install supabase
 
 - If it's already installed, you'll see Requirement already satisfied.
 
-run command: python3 supa491.py
+run command: python3 acountManager.py
 
 
