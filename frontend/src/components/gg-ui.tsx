@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SymbolView } from 'expo-symbols';
 import type { SFSymbol } from 'sf-symbols-typescript';
 import { router, type Href } from 'expo-router';
+import { notify } from '@/components/confirm';
 import { colors, radius, spacing } from '@/components/gift-theme';
 import { supabase } from '@/lib/supabase';
 
@@ -26,6 +27,7 @@ const ICONS = {
   lock: { ios: 'lock', md: 'lock' },
   back: { ios: 'arrow.left', md: 'arrow_back' },
   close: { ios: 'xmark', md: 'close' },
+  settings: { ios: 'gearshape', md: 'settings' },
 } as const;
 
 export type IconName = keyof typeof ICONS;
@@ -73,9 +75,10 @@ export function AppHeader() {
 
 type Tab = 'discover' | 'explore' | 'saved' | 'you';
 
-const TABS: { key: Tab; label: string; icon: IconName; href: Href }[] = [
-  { key: 'discover', label: 'Discover', icon: 'home', href: '/' },
-  { key: 'explore', label: 'Explore', icon: 'explore', href: '/explore' },
+const TABS: { key: Tab; label: string; icon: IconName; href: Href | null }[] = [
+  // Discover and Explore aren't built yet, so they show a message for now.
+  { key: 'discover', label: 'Discover', icon: 'home', href: null },
+  { key: 'explore', label: 'Explore', icon: 'explore', href: null },
   { key: 'saved', label: 'Saved', icon: 'bookmark', href: '/wishlist' },
   { key: 'you', label: 'You', icon: 'home', href: '/friends' },
 ];
@@ -96,7 +99,8 @@ function useUserInitial() {
 export function BottomNav({ active }: { active: Tab }) {
   const initial = useUserInitial();
   const go = (tab: (typeof TABS)[number]) => {
-    if (tab.key !== active) router.replace(tab.href);
+    if (!tab.href) notify('Coming soon', `${tab.label} is still being built.`);
+    else if (tab.key !== active) router.replace(tab.href);
   };
   const renderTab = (tab: (typeof TABS)[number]) => {
     const isActive = tab.key === active;
@@ -121,11 +125,16 @@ export function BottomNav({ active }: { active: Tab }) {
       <View style={styles.nav}>
         {TABS.slice(0, 2).map(renderTab)}
         {/* The + button opens the AI gift search, which isn't built yet. */}
-        <View style={styles.tab}>
+        <Pressable
+          style={styles.tab}
+          onPress={() => notify('Coming soon', 'The AI gift search is still being built.')}
+          accessibilityRole="button"
+          accessibilityLabel="New gift search"
+        >
           <View style={styles.plus}>
             <Icon name="plus" size={22} color={colors.primary} />
           </View>
-        </View>
+        </Pressable>
         {TABS.slice(2).map(renderTab)}
       </View>
     </SafeAreaView>

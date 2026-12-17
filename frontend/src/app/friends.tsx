@@ -136,6 +136,15 @@ export default function FriendsScreen() {
             <Icon name="back" size={24} />
           </Pressable>
           <Text style={styles.title}>Friendlist</Text>
+          <Pressable
+            style={styles.settingsButton}
+            onPress={() => router.push('/settings')}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel="Settings"
+          >
+            <Icon name="settings" size={24} color={colors.muted} />
+          </Pressable>
         </View>
         <Text style={styles.subtitle}>Good people. Even better gift ideas.</Text>
 
@@ -282,6 +291,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xl },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.md },
   title: { fontSize: 32, fontWeight: '700', color: colors.text },
+  settingsButton: { marginLeft: 'auto' },
   subtitle: { fontSize: 15, color: colors.muted, marginTop: spacing.sm },
   search: {
     flexDirection: 'row',
