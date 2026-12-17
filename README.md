@@ -1,4 +1,3 @@
-
 # GiftGiver
 
 ## Project Overview
@@ -105,47 +104,115 @@ a database, and external APIs.
 
 ## Getting Started
 
+The app is in the `frontend` folder and is built with React Native,
+Expo, and Supabase. The working version for the demo is on the
+**`demo`** branch.
+
 ### Prerequisites
 
-Before running the application, ensure that you have:
+- **Node.js** (LTS version) from [nodejs.org](https://nodejs.org)
+- **Git** from [git-scm.com](https://git-scm.com)
+- **VS Code** (recommended)
 
-- Git installed
-- A compatible development environment
-- The required mobile development tools
-- Access to the project's Supabase instance
-- Required API credentials
+GitHub Codespaces already has Node.js and Git, so you can skip this
+step if you use it.
 
-### Installation
+### 1. Get the code
 
-1. Clone the repository:
+```bash
+git clone https://github.com/SirInfinity-fyi/Gift-Giver.git
+cd Gift-Giver
+git checkout demo
+```
 
-   ```bash
-   git clone <repository-url>
-   ```
+If you already have the repo:
 
-2. Navigate to the project directory:
+```bash
+git fetch
+git checkout demo
+git pull
+```
 
-   ```bash
-   cd GiftGiver
-   ```
+### 2. Add the Supabase settings (`.env`)
 
-3. Install the required project dependencies.
+The app needs a `.env` file in the `frontend` folder to connect to
+our Supabase project. This file is **not** on GitHub (it is listed in
+`.gitignore`), so everyone has to make it once on their own computer
+or Codespace.
 
-4. Configure the environment variables and backend services.
+**In VS Code:** right-click the `frontend` folder, choose **New File**,
+name it exactly `.env`, and paste:
 
-5. Start the application using the appropriate development
-   command for the selected framework.
+```
+EXPO_PUBLIC_SUPABASE_URL=https://owqzvqsmommrpkyatxnw.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_XQDrLlj9NjYq7eLf_lXK4A_wgvISFAC
+```
 
-### Environment Configuration
+**In a terminal (Codespaces, Mac, or Linux):**
 
-The application may require credentials for:
+```bash
+cd frontend
+cat > .env << 'END'
+EXPO_PUBLIC_SUPABASE_URL=https://owqzvqsmommrpkyatxnw.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_XQDrLlj9NjYq7eLf_lXK4A_wgvISFAC
+END
+```
 
-- Supabase
-- AI recommendation services
-- External product APIs
+> Don't create it in Notepad. It saves the file as `.env.txt`, which
+> won't work.
 
-Do not commit private API keys, passwords, or sensitive
-environment variables to the repository.
+This is Supabase's publishable key, which is meant to be used inside
+the app. Our data is protected by Row Level Security in the database.
+Never put the **secret** or **service_role** key in this file.
+
+### 3. Install and run
+
+```bash
+cd frontend
+npm install
+npx expo start --clear
+```
+
+Press **w** to open the app in your browser at `http://localhost:8081`.
+The output should include `env: load .env`.
+
+**On GitHub Codespaces:** run `npx expo start --web` instead, then open
+the **Ports** tab and click the globe icon next to port **8081**.
+
+Run `npm install` again whenever you pull new changes, in case a new
+package was added.
+
+### 4. Using the app
+
+1. The app opens on the **Login** page. Log in, or click
+   **Create an account** to register.
+2. After logging in you go to **Saved**, your wishlist.
+3. **You** (bottom right) opens the **Friendlist**, and the gear icon
+   there opens **Settings**, which has **Log out**.
+
+To test friends and wishlists, use two accounts at once: one in a
+normal browser window and one in an **incognito** window. Gmail
+addresses with a `+` (for example `yourname+test1@gmail.com`) are an
+easy way to make extra test accounts that still go to your inbox.
+
+### Database setup
+
+The tables, security rules, and functions for the FriendList and
+WishList features are in `supabase/friendlist_wishlist.sql`. They are
+already set up in our Supabase project. To set up a new Supabase
+project, run that file in the Supabase **SQL Editor**.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `supabaseUrl is required` | The `.env` file is missing or not in the `frontend` folder. Create it (step 2) and restart with `npx expo start --clear`. |
+| `Port 8081 is being used by another process` | An old copy is still running. Press **n**, run `pkill -f expo` (Mac/Linux/Codespaces) or close the old terminal (Windows), then start again. |
+| `running scripts is disabled on this system` (Windows) | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then try again. |
+| `Unmatched Route` page | Check the address for typos, for example `/register`, not `/regist`. |
+| `Invalid login credentials` | Check the email and password. If the browser filled them in, retype them by hand. |
+| Incognito asks for a GitHub sign-in (Codespaces) | The port is private. Sign in to GitHub once, or set the port to **Public** in the Ports tab for the demo. |
+| Login says the email isn't confirmed | Click the confirmation link in the email Supabase sent. |
 
 ## Non-Functional Requirements
 
