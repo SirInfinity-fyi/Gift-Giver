@@ -89,6 +89,7 @@ export default function Register() {
 
             if (data.session) {
                 setMessage('Your account has been created!');
+                router.replace('/wishlist');
             } else {
                 setMessage(
                     'Check your email for a confirmation link ' +

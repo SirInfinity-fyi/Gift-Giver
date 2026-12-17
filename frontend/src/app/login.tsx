@@ -68,6 +68,7 @@ export default function Login() {
             if (data.session) {
                 setSuccess('Successfully logged in!');
                 setPassword('');
+                router.replace('/wishlist');
             }
 
         } catch {
