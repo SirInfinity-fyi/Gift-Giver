@@ -17,7 +17,7 @@ export function ErrorView({ message, onRetry }: { message: string; onRetry: () =
     return (
       <View style={styles.center}>
         <Text style={styles.emptyTitle}>{message}</Text>
-        <Pressable style={styles.retry} onPress={() => router.replace('/register')} accessibilityRole="button">
+        <Pressable style={styles.retry} onPress={() => router.replace('/login')} accessibilityRole="button">
           <Text style={styles.retryText}>Go to sign up</Text>
         </Pressable>
         <Pressable onPress={onRetry} accessibilityRole="button">

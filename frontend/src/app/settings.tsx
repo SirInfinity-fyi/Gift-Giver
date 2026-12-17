@@ -1,11 +1,10 @@
-
 /*
  * Name: PJ Vallente
  * GiftGiver
  * UC #5 - Setting
  */
 
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -14,7 +13,9 @@ import {
   ScrollView,
   Pressable
 } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { supabase } from '../lib/supabase';
+import { getMyVisibility, setMyVisibility } from '../lib/wishlist';
 
 export default function SettingsScreen() {
 
@@ -22,6 +23,34 @@ export default function SettingsScreen() {
   const [notifications, setNotifications] = useState(true);
   const [shareWishlist, setShareWishlist] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const [error, setError] = useState('');
+
+  // Load the real "share wishlist" setting from the database
+  // (the same setting as "Shared with friends" on the Saved page).
+  useFocusEffect(
+    useCallback(() => {
+      getMyVisibility()
+        .then((visibility) => setShareWishlist(visibility === 'friends'))
+        .catch(() => setError('Could not load your privacy setting.'));
+    }, [])
+  );
+
+  // Save the change, and undo the switch if it fails
+  async function toggleShareWishlist(value: boolean) {
+    setShareWishlist(value);
+    setError('');
+    try {
+      await setMyVisibility(value ? 'friends' : 'private');
+    } catch {
+      setShareWishlist(!value);
+      setError('Could not save your privacy setting.');
+    }
+  }
+
+  async function logOut() {
+    await supabase.auth.signOut();
+    router.replace('/login');
+  }
 
   const textColor = darkMode ? '#FFFFFF' : '#262626';
 
@@ -36,7 +65,11 @@ export default function SettingsScreen() {
       {/* Application header */}
       <Text style={styles.logo}>GiftGiver</Text>
 
-      <Pressable onPress={() => router.back()}>
+      <Pressable
+        onPress={() =>
+          router.canGoBack() ? router.back() : router.replace('/friends')
+        }
+      >
         <Text style={styles.back}>← Back</Text>
       </Pressable>
 
@@ -95,7 +128,7 @@ export default function SettingsScreen() {
 
         <Switch
           value={shareWishlist}
-          onValueChange={setShareWishlist}
+          onValueChange={toggleShareWishlist}
           trackColor={{ false: '#CCCCCC', true: '#A55E49' }}
         />
       </View>
@@ -125,6 +158,15 @@ export default function SettingsScreen() {
           trackColor={{ false: '#CCCCCC', true: '#A55E49' }}
         />
       </View>
+
+      {error !== '' && (
+        <Text style={styles.error}>{error}</Text>
+      )}
+
+      {/* Account */}
+      <Pressable style={styles.logoutButton} onPress={logOut}>
+        <Text style={styles.logoutText}>Log out</Text>
+      </Pressable>
 
       <Text style={styles.footer}>
         GiftGiver Version 1.0
@@ -194,6 +236,26 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: '500'
+  },
+
+  error: {
+    color: '#B3261E',
+    marginTop: 15
+  },
+
+  logoutButton: {
+    marginTop: 30,
+    padding: 15,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#A55E49',
+    alignItems: 'center'
+  },
+
+  logoutText: {
+    color: '#A55E49',
+    fontSize: 16,
+    fontWeight: '600'
   },
 
   footer: {
